@@ -2,7 +2,7 @@ Google Play Data Safety
 ========================
 
 Last updated
-2026-10
+2026-12 (location reassessment for issue #10; all other content 2026-10)
 
 ==================================================
 APP OVERVIEW
@@ -312,6 +312,75 @@ External checkout (decided 2026-10-07)
 - Data the user enters in the DeinWackelbild checkout (Chrome Custom Tab) is not
   declared. Google's rule covers webviews whose code/behavior the app controls;
   a Custom Tab is the user's browser, and SameView does not control its content.
+
+==================================================
+LOCATION REASSESSMENT (2026-12-04, ISSUE #10)
+==================================================
+
+Scope: location data only. This is not a review or approval of the complete
+Data safety declaration for the upcoming release with the DeinWackelbild
+order. The answers in GOOGLE PLAY DECLARATION SUMMARY are not changed.
+
+Background
+- Issue #9 (merged 2026-12-04, not yet in a released build) updated the
+  in-app explanation shown before the location permission request and the
+  Settings description to disclose automatic geotagging.
+- Issue #10 aligned the public privacy policy (DE/EN) with the actual
+  location behavior.
+- Issue #8 will submit the Google Play location permission declaration
+  (Minimum Scope Location). This reassessment is an input to it.
+
+Verified location behavior (Android app, main at 9817d89; the location
+behavior is unchanged since the published version 1.0)
+- Continuous foreground location updates: while "Show reference location"
+  is enabled, precise location is granted, the reference photo contains GPS
+  data and the camera screen is visible, the app receives ongoing updates
+  from LocationManager (GPS and network provider, minimum 8 s / 3 m). They
+  stop when the camera screen is not visible or the app is in the
+  background. No background location, no foreground service.
+- Local processing: the updates are used on the device for the distance
+  display, the optional direction arrow and geotagging. The latest value is
+  held in memory only and discarded when updates stop. No movement history
+  is stored.
+- Automatic geotagging: if a location fix is available when a photo is
+  taken while guidance is active, the location is written to the EXIF of
+  the gallery photo (Pictures/SameView) and of capture.jpg, and to
+  capture-original.jpg unless "Remove metadata from originals" is enabled.
+- Local comparison metadata: metadata.json in app-private session storage
+  contains captureLocation and, when guidance is active and the reference
+  photo has GPS data, referenceLocation.
+- User-initiated backups: the ZIP backup is written to a destination the
+  user selects (Storage Access Framework) and may contain the location data
+  above. The app transmits nothing during the backup.
+- Exports by the app: share images, comparison videos and the two
+  DeinWackelbild transfer images contain no GPS metadata.
+- The app's only network transmission is the optional DeinWackelbild order;
+  it contains no location data.
+
+Assessment under the Google Play Data safety definitions
+- "Collect" means transmitting data from the app off the user's device.
+  Data processed only on the device does not need to be disclosed.
+- Device location (precise and approximate) is accessed and stored on the
+  device only. The app never transmits it off the device, so it is not
+  collected.
+- A photo or backup that contains location data leaves the device only
+  through an action the user starts outside the app's own transfer (for
+  example a gallery app, the Android share sheet or a storage provider
+  chosen for the backup). This is not a transmission by SameView.
+
+Conclusion
+- No change to the location-related Data safety answers is required.
+  Location remains "Not declared (processed on device only)".
+- The location permission declaration (#8), the privacy policy and this
+  document must keep describing the same behavior.
+
+Google sources consulted on 2026-12-04
+- Provide information for Google Play's Data safety section
+  https://support.google.com/googleplay/android-developer/answer/10787469
+- User Data policy
+  https://support.google.com/googleplay/android-developer/answer/10144311
+- Minimum Scope: Foreground Location Access and the Location Button
+  https://support.google.com/googleplay/android-developer/answer/17033915
 
 ==================================================
 SUBMISSION STATUS (2026-10-13)
