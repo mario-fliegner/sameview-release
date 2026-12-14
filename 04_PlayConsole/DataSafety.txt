@@ -2,7 +2,8 @@ Google Play Data Safety
 ========================
 
 Last updated
-2026-12 (location reassessment for issue #10; all other content 2026-10)
+2026-12 (location reassessment for issue #10; DeinWackelbild privacy
+reassessment for issue #23; all other content 2026-10)
 
 ==================================================
 APP OVERVIEW
@@ -62,9 +63,14 @@ Other transmitted values (not a Data safety data type)
   device or user identifier.
 - Format, orientation, direction: product configuration values.
 - Locale: the request field exists but is not sent (never set by the app).
-- IP address: inherent to any network request. Google asks for IP addresses to
-  be disclosed based on actual use (for example to determine location). It is
-  not used that way (see Retention / use below), so it is not declared.
+- IP address: necessarily exposed to DeinWackelbild through the network
+  connection (disclosed in the privacy policy, section 7). Google asks for
+  approximate location to be declared where an IP address is used to determine
+  location. SameView does not use it. There is currently no evidence that
+  DeinWackelbild uses API connection IP addresses to infer location; this is
+  absence of evidence, not a confirmation (neither the partner correspondence
+  nor DeinWackelbild's privacy policy addresses it). Not declared as location
+  data; to be re-checked in the complete Data safety reassessment for 1.1.
 
 ==================================================
 DATA PROCESSED ON DEVICE ONLY (NOT DECLARED)
@@ -131,12 +137,16 @@ ordering is completed there.
 
 This document does not rely on the "service provider" exception.
 
-Commission (decided 2026-10-07): SameView receives a 10% commission on orders
-attributable to this handoff. The user-initiated-action exception is not
-conditioned on the absence of a commercial relationship. The commission is paid
-for attributable orders, not for data, and DeinWackelbild has confirmed that
-image contents are not used for advertising, publication or profiling. The
-commission therefore does not change "Shared: No".
+Commission (decided 2026-10-07, facts corrected 2026-12-14 for issue #23): a
+commission from DeinWackelbild to SameView is intended for orders attributable
+to this handoff. The 10% rate previously recorded here is unconfirmed; rate
+and settlement procedure are not finalized, and no settlement has taken place.
+The user-initiated-action exception is not conditioned on the absence of a
+commercial relationship. A
+commission would be paid for attributable orders, not for data, and
+DeinWackelbild has confirmed that image contents are not used for advertising,
+publication or profiling. The intended commission therefore does not change
+"Shared: No".
 
 Onward processing by DeinWackelbild (decided 2026-10-07): only the transfer from
 the app to DeinWackelbild is assessed for SameView. DeinWackelbild's hosting
@@ -235,10 +245,18 @@ Recipient / operator / seller
 - O.Schulze / M.Monka GbR (DeinWackelbild), Wolfener Str. 32-34, 12681 Berlin, Germany
 - The physical print order is completed with DeinWackelbild under its own terms
   and is separate from the SameView purchase on Google Play.
-- SameView receives a 10% commission on orders attributable to this handoff.
+- A commission from DeinWackelbild to SameView is intended for orders
+  attributable to this handoff (rate and settlement not finalized; see DATA
+  SHARING / Commission).
+- Data received by SameView: to date, SameView has received no customer data,
+  order data or commission settlement data from DeinWackelbild. The intended
+  future arrangement is aggregate settlement reporting without personal customer
+  data; this is SameView's preference, not a confirmed partner agreement.
 
-Retention / use (confirmed in writing by DeinWackelbild, 2026-10; also stated in
-https://deinwackelbild.de/datenschutz/)
+Retention / use (confirmed in writing by DeinWackelbild, October 2026, email
+"Datenschutzangaben zur SameView-Integration" in reply to SameView's request of
+2026-10-06; kept in the owner's private email archive, not in any repository;
+also stated in https://deinwackelbild.de/datenschutz/)
 - Handoff not completed: valid for 24 hours; the temporary files are then
   deleted automatically.
 - Completed order: image, preview and production files are stored for 30 days
@@ -248,8 +266,11 @@ https://deinwackelbild.de/datenschutz/)
   according to the applicable retention periods.
 - Image files may temporarily remain in technical backups until overwritten
   through the regular backup rotation. Backups are used exclusively for
-  recovery. The rotation period is not known; accepted as a documented residual
-  uncertainty (no further inquiry planned).
+  recovery. DeinWackelbild's published privacy policy (read 2026-12-14)
+  describes daily incremental and weekly full backups with at most four full
+  backup sets; no period in days is stated or confirmed. No maximum backup
+  retention period is claimed (accepted residual uncertainty; no further
+  inquiry planned).
 - Use: exclusively to create the preview, produce the ordered Wackelbild,
   process the order and handle directly related questions or complaints. Not
   used for advertising, publication, profiling or training AI models.
@@ -261,9 +282,14 @@ https://deinwackelbild.de/datenschutz/)
   protected production-access URL; the image files are not uploaded to Ecwid.
 - SameView does not receive the transferred images back.
 
-The public SameView privacy policy (section 7) states only the 24-hour and
-30-day retention, a short backup note and a link to DeinWackelbild's privacy
-policy. The further details above are kept here as internal documentation.
+The public SameView privacy policy (section 7, updated for issue #23) states the
+connection data received by DeinWackelbild, the allocation of responsibility,
+the purpose restrictions confirmed by DeinWackelbild, the 24-hour and 30-day
+retention, automatic repeated handoffs, the backup note, separately retained
+legal records, the internal order attribution and a link to DeinWackelbild's
+privacy policy; its "Legal bases" section names the legal basis of the
+transfer. The further details above (hosting provider, Ecwid, OpenAI) are kept
+here as internal documentation.
 
 Never record the partner identifier value in this repository.
 
@@ -301,8 +327,23 @@ Data deletion
   compliance is permitted by Google; these records do not contain the images.
 - Technical backups: images may remain until overwritten by the regular
   rotation, used exclusively for recovery. Considered acceptable as retention
-  for a legitimate reason; rotation period unknown (accepted residual
-  uncertainty).
+  for a legitimate reason; no maximum backup period in days is stated or
+  confirmed (accepted residual uncertainty).
+- Google criterion (answer/10787469, re-read 2026-12-14): the deletion badge
+  may be used if the developer provides a deletion request mechanism "or
+  automatically initiate[s] deletion or anonymization of collected data within
+  90 days of collection", and "even if you need to retain certain data for
+  legitimate reasons such as legal compliance or abuse prevention". The
+  criterion concerns the automatic initiation of deletion; Google does not
+  mention backups. Deletion from the active systems is initiated after 24
+  hours (handoff not completed) or 30 days from order confirmation (completed
+  order); that order confirmation falls within the 24-hour handoff validity is
+  an inference, not a partner statement. Subsequent expiry of backup copies
+  follows the regular rotation.
+- Status: the answer above is supported by the documented partner
+  confirmation, but it has not been re-verified against the live form wording
+  for the 1.1 build. It is not treated as fully verified until the complete
+  Data safety reassessment for 1.1 is done.
 - On the device: users delete individual sessions inside the app; uninstalling
   the app removes all private app data.
 - SameView holds no server-side copy of the transferred images.
@@ -401,11 +442,108 @@ This file is a reference. The live Play Console form is not changed by it.
 Still to do with the build upload
 - Review Play Console warnings for the build that declares INTERNET.
 
-Not decided in this document (outside Data safety)
+Outside Data safety: decided for issue #23 (see DEINWACKELBILD PRIVACY
+REASSESSMENT below)
 - SameView's role under GDPR for the transfer.
 - The legal basis for the transfer.
 - What order or attribution information SameView receives in connection with
-  the commission.
+  the commission (none to date).
+
+==================================================
+DEINWACKELBILD PRIVACY REASSESSMENT (2026-12-14, ISSUE #23)
+==================================================
+
+Scope: GDPR role, legal basis and privacy policy disclosure of the optional
+DeinWackelbild transfer. This is not the complete Data safety reassessment for
+Android 1.1, which remains outstanding. No answer of the live Play Console form
+is changed by this section.
+
+Evidence
+- Original partner correspondence (owner's private email archive, not stored in
+  any repository): partner API specification v1 dated 2026-08-18 (email thread
+  "Direkte Anbindung an euren Wackelbild-Konfigurator?") and the written
+  privacy confirmation of October 2026 ("Datenschutzangaben zur
+  SameView-Integration"). The confirmation matches the retention and use
+  statements in OPTIONAL DEINWACKELBILD ORDER / Retention / use.
+- DeinWackelbild privacy policy https://deinwackelbild.de/datenschutz/ (read
+  2026-12-14): names SameView handoffs, relies on Art. 6(1)(b) GDPR for the
+  images, hosting provider as processor, backup scheme as described above.
+- Android source (main bcd47fd): transfer only after the user action; two
+  re-encoded JPEGs without EXIF/GPS; create request contains only partner,
+  format, orientation, direction (no locale, no external_reference); no device
+  or advertising identifier; default OkHttp user agent; HTTPS only; up to three
+  handoffs per operation on restart; temporary files deleted; checkout in a
+  Custom Tab without callback.
+- The production company (Lentiprint) is the same legal entity as
+  DeinWackelbild (O.Schulze / M.Monka GbR).
+
+Facts confirmed by the owner (2026-12-14)
+- No customer, order or commission settlement data has been received from
+  DeinWackelbild; no settlement has taken place.
+- Commission rate and settlement procedure are not finalized; the 10% rate is
+  unconfirmed. Aggregate reporting without personal customer data is the
+  intended future arrangement, not a confirmed agreement. If any settlement
+  with personal data were ever agreed, the privacy policy must be updated
+  before such data is received.
+
+GDPR assessment (internal assessment by the project, not an independent
+professional legal opinion)
+- Purpose and necessity: the transfer serves only the print-order hand-off
+  the user requests in the app. The two images are the minimum needed to
+  print the comparison; metadata, session IDs, locale and external_reference
+  are not sent.
+- Roles: independent controllers. SameView decides on the local preparation
+  and initiates the transfer at the user's request. DeinWackelbild decides on
+  the purposes and means of its own processing from receipt (storage,
+  configurator, checkout, production, retention, attribution); SameView has no
+  influence on it. Basis: EDPB Guidelines 07/2020, travel agency example
+  (para. 68) and para. 70/72; a mere commercial benefit is not a joint purpose
+  (para. 68).
+- Joint controllership limited to the transfer itself: possible under the
+  Fashion ID line (CJEU C-40/17; EDPB para. 67), because DeinWackelbild built a
+  SameView-specific interface and both parties benefit. Considered the weaker
+  reading: there is no common platform, no shared use of customer data and no
+  common purpose beyond each party's own activity. If it applied, an
+  arrangement under Art. 26 GDPR covering only the transfer would be required.
+- Legal basis, user's data: Art. 6(1)(b) GDPR (necessary to provide the
+  user-requested function described in the Terms of Use; EDPB Guidelines
+  2/2019 para. 30, 37). The order button is a user request, not GDPR consent;
+  consent would also not be demonstrable or withdrawable (Art. 7).
+- Legal basis, depicted third parties: Art. 6(1)(f) GDPR. Legitimate interest:
+  the user's and SameView's interest in printing the comparison the user has
+  requested. Necessity: printing requires the image itself; no less intrusive
+  means preserves the purpose. Balancing: the images are typically the user's
+  own before/after photos; ordering a print of one's own photos is a common
+  and reasonably expected use (Recital 47); safeguards are transfer only on
+  explicit user action, metadata removal, purpose limitation (no advertising,
+  publication, profiling, AI training), short retention, HTTPS, no
+  identifiers. Children: the balancing weighs more heavily where children are
+  depicted (Art. 6(1)(f), Recital 38); the safeguards above apply equally and
+  the processing serves only a private print. Objection under Art. 21 is
+  listed in the privacy policy.
+- Art. 9: the images are not processed by specific technical means to
+  identify persons (no biometric processing, Recital 51), and no
+  special-category processing is intended; image contents are not analysed.
+  This does not categorically exclude that an image reveals special categories
+  of personal data (for example health or religious beliefs). Such content
+  would only be transferred as part of the print the user requests, under the
+  same safeguards; whether an Art. 9(2) condition is needed in such cases is
+  part of the remaining legal uncertainty below.
+- Art. 14 (depicted third parties): SameView cannot identify depicted persons
+  and has no contact data; individual notification would be impossible or
+  require disproportionate effort (Art. 14(5)(b)); the information is publicly
+  available in the privacy policy. SameView is not required to obtain
+  additional information to identify them (Art. 11).
+- Art. 13: identity, purpose, legal basis, legitimate interest, recipient and
+  retention are stated in the privacy policy (section 7 and "Legal bases").
+- Remaining uncertainty: the role allocation (independent vs. joint for the
+  transfer step), the use of Art. 6(1)(b) for a transfer that leads to a
+  contract with a third party and the treatment of images that incidentally
+  reveal special categories are legal judgements; professional review is
+  optional and was not obtained. This assessment is neither a professional
+  legal opinion nor a guarantee of GDPR compliance. The privacy policy
+  wording must be revisited if the processing arrangement or the commission
+  reporting changes.
 
 ==================================================
 NOTES
@@ -421,9 +559,12 @@ Google sources consulted on 2026-10-02 (10787469 re-read on 2026-10-07):
 
 DeinWackelbild sources:
 - Written confirmation from DeinWackelbild for the SameView partner integration
-  (2026-10): retention, use, backups, hosting provider, Ecwid.
+  (October 2026, email "Datenschutzangaben zur SameView-Integration"): retention,
+  use, backups, hosting provider, Ecwid. Original in the owner's private email
+  archive; re-checked against this document on 2026-12-14.
+- Partner API specification v1 dated 2026-08-18 (same private archive).
 - DeinWackelbild privacy policy: https://deinwackelbild.de/datenschutz/
-  (read on 2026-10-07; consistent with the confirmation).
+  (read on 2026-10-07 and 2026-12-14; consistent with the confirmation).
 
 Re-read the current wording in the live form before each submission.
 
