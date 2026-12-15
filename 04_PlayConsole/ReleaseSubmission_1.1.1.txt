@@ -1,0 +1,44 @@
+SameView 1.1.1 (102) - Google Play production submission
+========================================================
+
+Status: submitted 2026-12-15. Review approval and publication pending.
+Not yet approved, not yet published.
+
+Build
+- Version: 1.1.1 (versionCode 102)
+- Android source: sameview main e3139e5 (tag v1.1.1.102)
+- Signed AAB built from that commit; no rebuild after submission.
+
+Production release
+- Track: Production, rollout 100%, all existing targeted countries
+- Managed Publishing: enabled
+- Submission requested; Google Quick Checks running at the time of writing
+- Device compatibility: unchanged
+- Release warnings: only "missing native debug symbols" (non-blocking)
+- Release notes 1.1.1 entered in DE and EN
+  (ReleaseNotes_DE_1.1.1.txt, ReleaseNotes_EN_1.1.1.txt)
+
+Location permission declaration (issue #8)
+- Submitted 2026-12-15, see LocationPermissionDeclaration_EN.txt
+
+Manual Play Console checks (2026-12-15)
+- Data safety: checked against DataSafety.txt; all existing answers retained.
+  Photos collected, not shared, optional, not ephemeral, app functionality
+  only; no location data collected or shared; encryption in transit; automatic
+  deletion within 90 days; no user accounts.
+- Store descriptions (DE/EN, live): already describe backup export without
+  import, optional GPS guidance and the DeinWackelbild image transfer.
+  No change needed.
+
+Verification (issue #14)
+- Passed: local device verification of the release build and locally signed
+  upgrade 101 -> 102.
+- Not done: the internal testing track was deliberately skipped; the build was
+  submitted directly to production. Upgrade through Google Play is NOT yet
+  verified and must be checked after publication.
+- Known non-blocking defect: #26 (GPSTimeStamp missing from captured EXIF).
+
+Open
+- Google approval and publication of 1.1.1 (102)
+- Approval of the location declaration (#8)
+- Google Play upgrade verification after publication (#14)

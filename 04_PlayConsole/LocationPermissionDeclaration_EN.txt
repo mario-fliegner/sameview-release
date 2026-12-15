@@ -1,7 +1,13 @@
 SameView - Google Play location permission declaration (Minimum Scope Location)
 Issue: #8
 Release: 1.1.1 (102)
-Status: final draft, not yet submitted
+Permission: ACCESS_FINE_LOCATION
+Status: submitted in Play Console on 2026-12-15; Google review pending
+Submitted text: as below (release repository commit 94a59fa)
+Compliance deadline shown in Play Console: 2027-01-28
+Demo video: unlisted YouTube upload; URL not yet recorded here.
+  The foreground location declaration form had no video URL field. The
+  video is kept as supporting evidence for reviewer questions.
 
 Declaration categories:
 - Automated location tagging

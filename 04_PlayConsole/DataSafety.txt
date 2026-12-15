@@ -450,6 +450,19 @@ REASSESSMENT below)
   the commission (none to date).
 
 ==================================================
+PLAY CONSOLE CHECK FOR 1.1.1 (102) (2026-12-15)
+==================================================
+
+Checked manually in Play Console with the 1.1.1 (102) production submission.
+All existing answers were retained; nothing was changed.
+- Photos: collected, not declared as shared, optional, not ephemeral,
+  app functionality only.
+- Location: not declared as collected or shared.
+- Encryption in transit: yes. Automatic deletion within 90 days: selected.
+- No user accounts.
+See ReleaseSubmission_1.1.1.txt.
+
+==================================================
 DEINWACKELBILD PRIVACY REASSESSMENT (2026-12-14, ISSUE #23)
 ==================================================
 
