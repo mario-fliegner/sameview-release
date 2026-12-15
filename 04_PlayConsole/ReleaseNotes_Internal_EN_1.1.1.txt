@@ -48,7 +48,7 @@ Maintenance release for location guidance and location transparency. It contains
 
 ### New in Version 1.1.1
 
-- On Android 14 and later, if photo access was granted as "Allow limited access", the app update can reset the media location permission. Settings then shows "Location access hasn't been granted yet"; tapping "Grant permission" once restores guidance.
+- Observed on Android 17: if photo access was granted as "Allow limited access", the app update can reset the media location permission. Settings then shows "Location access hasn't been granted yet"; tapping "Grant permission" once restores guidance.
 - The GPS time (GPSTimeStamp) is not written to the EXIF data of captured photos; the GPS date is. This also applies to earlier versions.
 
 ### Unchanged from Version 1.1

@@ -48,7 +48,7 @@ Wartungsrelease für die Standort-Hilfe und die Transparenz zur Standortnutzung.
 
 ### Neu in Version 1.1.1
 
-- Ab Android 14 kann das App-Update die Berechtigung für Standortdaten in Medien zurücksetzen, wenn der Fotozugriff als „Eingeschränkten Zugriff erlauben“ erteilt wurde. Die Einstellungen zeigen dann „Standortzugriff wurde noch nicht erteilt.“; einmaliges Tippen auf „Zugriff erlauben“ stellt die Standort-Hilfe wieder her.
+- Beobachtet unter Android 17: Das App-Update kann die Berechtigung für Standortdaten in Medien zurücksetzen, wenn der Fotozugriff als „Eingeschränkten Zugriff erlauben“ erteilt wurde. Die Einstellungen zeigen dann „Standortzugriff wurde noch nicht erteilt.“; einmaliges Tippen auf „Zugriff erlauben“ stellt die Standort-Hilfe wieder her.
 - Die GPS-Uhrzeit (GPSTimeStamp) wird nicht in die EXIF-Daten aufgenommener Fotos geschrieben, das GPS-Datum schon. Das betrifft auch frühere Versionen.
 
 ### Unverändert gegenüber Version 1.1
