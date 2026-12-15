@@ -20,6 +20,8 @@ Production release
 
 Location permission declaration (issue #8)
 - Submitted 2026-12-15, see LocationPermissionDeclaration_EN.txt
+- Demo video (unlisted YouTube): https://youtube.com/shorts/iviEXKJK6K4?feature=share
+  Not entered in the form (no video URL field); kept as supporting evidence.
 
 Manual Play Console checks (2026-12-15)
 - Data safety: checked against DataSafety.txt; all existing answers retained.
