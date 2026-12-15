@@ -1,0 +1,5 @@
+New in version 1.1.1:
+
+• Clearer location information: the app now explains that, when GPS guidance is enabled, the location is also saved in new photos and comparisons
+• More reliable GPS guidance: outdated locations are no longer shown or saved in photos
+• Stability improvements

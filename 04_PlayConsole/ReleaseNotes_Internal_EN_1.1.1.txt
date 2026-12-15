@@ -1,0 +1,56 @@
+# Release Notes
+
+## Release
+
+- Version Name: 1.1.1
+- Version Code: 102
+- Release Date: TBD
+- Previous production version: 1.1 (101), fully rolled out 2026-10-23
+
+---
+
+## Overview
+
+Maintenance release for location guidance and location transparency. It contains no new features. All features of version 1.1, including the optional lenticular print order from DeinWackelbild.de, remain unchanged (see ReleaseNotes_Internal_EN_1.1.txt).
+
+---
+
+## Changes
+
+### Location Disclosure (#9)
+
+- The explanation shown before the location permission request now states that, when a GPS location is available while taking a photo, it is also saved in the photo and its comparison, that location data is processed locally, and that photos and backups the user shares may contain this data.
+- A permanent description below the "Show reference location" switch in Settings states the same, so users who already granted the permission also see it.
+
+### Location Freshness (#11)
+
+- A location is used for the distance display and for geotagging only while it is at most 30 seconds old (measured on the device's monotonic clock).
+- Outdated locations are no longer shown: without a fresh location the guidance indicator returns to its neutral state.
+- A photo taken without a fresh location is saved without GPS data and without capture location in the comparison.
+- Guidance recovers automatically when a fresh location becomes available again, without restarting the app.
+
+### Location Updates Cleanup (#13)
+
+- Location updates are additionally released when the camera screen's state is discarded. In normal use they were already stopped when leaving the camera screen.
+
+---
+
+## Privacy
+
+- Location access remains optional, off by default, foreground-only and limited to Recreation Guidance. No background location, no foreground service.
+- Location data is processed on the device only and is not sent to DeinWackelbild or any other service.
+- Location values are not written to the release logs.
+- Permissions are unchanged from version 1.1.
+
+---
+
+## Known Limitations
+
+### New in Version 1.1.1
+
+- On Android 14 and later, if photo access was granted as "Allow limited access", the app update can reset the media location permission. Settings then shows "Location access hasn't been granted yet"; tapping "Grant permission" once restores guidance.
+- The GPS time (GPSTimeStamp) is not written to the EXIF data of captured photos; the GPS date is. This also applies to earlier versions.
+
+### Unchanged from Version 1.1
+
+- All known limitations of version 1.1 remain (see ReleaseNotes_Internal_EN_1.1.txt).

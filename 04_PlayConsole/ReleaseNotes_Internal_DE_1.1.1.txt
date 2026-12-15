@@ -1,0 +1,56 @@
+# Release Notes
+
+## Release
+
+- Version Name: 1.1.1
+- Version Code: 102
+- Release Date: TBD
+- Vorherige Produktionsversion: 1.1 (101), vollständig ausgerollt am 2026-10-23
+
+---
+
+## Überblick
+
+Wartungsrelease für die Standort-Hilfe und die Transparenz zur Standortnutzung. Es enthält keine neuen Funktionen. Alle Funktionen der Version 1.1, einschließlich der optionalen Wackelbild-Bestellung bei DeinWackelbild.de, bleiben unverändert (siehe ReleaseNotes_Internal_DE_1.1.txt).
+
+---
+
+## Änderungen
+
+### Hinweis zur Standortnutzung (#9)
+
+- Die Erklärung vor der Standortanfrage nennt jetzt: Ist beim Fotografieren eine GPS-Position verfügbar, wird sie auch im Foto und im zugehörigen Vergleich gespeichert; Standortdaten werden lokal verarbeitet; Fotos und Sicherungen, die der Nutzer selbst weitergibt, können diese Daten enthalten.
+- Eine dauerhafte Beschreibung unter dem Schalter „Entfernung zum Aufnahmeort anzeigen“ in den Einstellungen sagt dasselbe, sodass auch Nutzer mit bereits erteilter Berechtigung den Hinweis sehen.
+
+### Aktualität des Standorts (#11)
+
+- Ein Standort wird für die Entfernungsanzeige und das Geotagging nur verwendet, solange er höchstens 30 Sekunden alt ist (gemessen an der monotonen Geräteuhr).
+- Veraltete Standorte werden nicht mehr angezeigt: Ohne aktuellen Standort kehrt die Anzeige in den neutralen Zustand zurück.
+- Ein Foto ohne aktuellen Standort wird ohne GPS-Daten und ohne Aufnahmeort im Vergleich gespeichert.
+- Die Standort-Hilfe setzt automatisch wieder ein, sobald ein aktueller Standort verfügbar ist, ohne Neustart der App.
+
+### Freigabe der Standort-Updates (#13)
+
+- Standort-Updates werden zusätzlich freigegeben, wenn der Zustand des Kamerabildschirms verworfen wird. Im normalen Betrieb wurden sie bereits beim Verlassen des Kamerabildschirms beendet.
+
+---
+
+## Datenschutz
+
+- Der Standortzugriff bleibt optional, standardmäßig deaktiviert, nur im Vordergrund und auf die Standort-Hilfe beschränkt. Kein Standortzugriff im Hintergrund, kein Vordergrunddienst.
+- Standortdaten werden nur auf dem Gerät verarbeitet und weder an DeinWackelbild noch an einen anderen Dienst übertragen.
+- In den Release-Logs werden keine Standortwerte ausgegeben.
+- Die Berechtigungen sind gegenüber Version 1.1 unverändert.
+
+---
+
+## Bekannte Einschränkungen
+
+### Neu in Version 1.1.1
+
+- Ab Android 14 kann das App-Update die Berechtigung für Standortdaten in Medien zurücksetzen, wenn der Fotozugriff als „Eingeschränkten Zugriff erlauben“ erteilt wurde. Die Einstellungen zeigen dann „Standortzugriff wurde noch nicht erteilt.“; einmaliges Tippen auf „Zugriff erlauben“ stellt die Standort-Hilfe wieder her.
+- Die GPS-Uhrzeit (GPSTimeStamp) wird nicht in die EXIF-Daten aufgenommener Fotos geschrieben, das GPS-Datum schon. Das betrifft auch frühere Versionen.
+
+### Unverändert gegenüber Version 1.1
+
+- Alle bekannten Einschränkungen der Version 1.1 bestehen weiter (siehe ReleaseNotes_Internal_DE_1.1.txt).

@@ -1,0 +1,5 @@
+Neu in Version 1.1.1:
+
+• Klarere Standort-Hinweise: Die App erklärt jetzt, dass bei aktivierter Standort-Hilfe der Standort auch in neuen Fotos und Vergleichen gespeichert wird
+• Zuverlässigere Standort-Hilfe: Veraltete Standorte werden nicht mehr angezeigt oder in Fotos gespeichert
+• Verbesserungen der Stabilität
